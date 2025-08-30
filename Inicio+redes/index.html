@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Adidas Galaxy</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+  <!-- Fondo galaxia -->
+  <canvas id="bg"></canvas>
+
+  <!-- Pantalla inicial -->
+  <div id="logo-screen" class="active">
+    <!-- Logo Adidas -->
+    <div class="adidas-logo">
+      <div class="stripe s1"></div>
+      <div class="stripe s2"></div>
+      <div class="stripe s3"></div>
+    </div>
+
+    <!-- Redes sociales -->
+    <div class="social-icons">
+      <a href="https://www.instagram.com" target="_blank" class="icon instagram"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.tiktok.com" target="_blank" class="icon tiktok"><i class="fab fa-tiktok"></i></a>
+      <a href="https://www.youtube.com" target="_blank" class="icon youtube"><i class="fab fa-youtube"></i></a>
+    </div>
+
+    <!-- Flecha -->
+    <div class="scroll-down">
+      <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Contenido principal -->
+  <main id="main-content" class="hidden">
+    <h1 style="text-align:center; margin-top:80px; color:white;">🌌 Bienvenido 🌌</h1>
+    <p style="text-align:center; color:#ccc; margin-top:20px;">Aquí puedes poner lo que quieras: productos, promociones, videos, etc.</p>
+  </main>
+
+  <!-- Three.js -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

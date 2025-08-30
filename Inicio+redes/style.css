@@ -1,0 +1,154 @@
+:root {
+  --stripe-w: 72px;
+  --gap: 18px;
+  --tilt: -18deg;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, Arial, sans-serif;
+  overflow: hidden;
+  background: black;
+}
+
+/* ===== Fondo galaxia ===== */
+#bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+/* ===== Pantalla inicial ===== */
+#logo-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease;
+  z-index: 10;
+}
+
+#logo-screen.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ===== Logo Adidas ===== */
+.adidas-logo {
+  display: flex;
+  justify-content: center;
+  gap: var(--gap);
+  transform: rotate(var(--tilt));
+  filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.7));
+  animation: float 4s ease-in-out infinite;
+}
+
+.adidas-logo .stripe {
+  width: var(--stripe-w);
+  background: #fff;
+  border-radius: 10px;
+  opacity: 0;
+  transform: translateY(80px) scaleY(0.8);
+  animation: rise 1s ease forwards;
+  clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 100%);
+}
+
+.s1 { height: 140px; animation-delay: 0.1s; transform: translateY(25px); }
+.s2 { height: 190px; animation-delay: 0.25s; transform: translateY(15px); }
+.s3 { height: 240px; animation-delay: 0.4s; }
+
+@keyframes rise {
+  to {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: rotate(var(--tilt)) translateY(0); }
+  50% { transform: rotate(var(--tilt)) translateY(-10px) scale(1.02); }
+}
+
+/* ===== Redes sociales ===== */
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 1s ease forwards;
+  animation-delay: 1.2s;
+}
+
+.social-icons a {
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 28px;
+  color: #fff;
+  background: rgba(20, 20, 20, 0.7);
+  border: 1px solid #333;
+  transition: all 0.4s ease;
+}
+
+.social-icons a:hover {
+  transform: translateY(-6px) scale(1.15);
+  box-shadow: 0 0 25px currentColor;
+}
+
+.social-icons a.instagram:hover { color: #dd2a7b; }
+.social-icons a.tiktok:hover { color: #25f4ee; }
+.social-icons a.youtube:hover { color: #ff0000; }
+
+/* ===== Flecha elegante ===== */
+.scroll-down {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  animation: bounce 1.6s ease-in-out infinite;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(255,255,255,0.3);
+  opacity: 0;
+  animation: fadeIn 1s ease forwards, bounce 1.6s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+.scroll-down:hover {
+  transform: scale(1.2);
+  border-color: #fff;
+  box-shadow: 0 0 20px rgba(255,255,255,0.7);
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(12px); }
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Utilidades ===== */
+.hidden { display: none; }
